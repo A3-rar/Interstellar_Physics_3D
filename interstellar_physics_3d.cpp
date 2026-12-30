@@ -139,6 +139,9 @@ int actions(std::vector<Planet>& planets,Camera3D& cam){
             plt.rear = -1;
         }
     }
+    if(IsKeyPressed(KEY_M)){
+        ToggleFullscreen();
+    }
     if(trailfrequency <=1000 && trailfrequency >= 0){
         if(IsKeyPressed(KEY_LEFT_BRACKET)){
             trailfrequency += 50.0f;
