@@ -4,6 +4,8 @@
 
 |Controls|Description|
 |---|---|
+|MOUSE|use mouse to oreint camera|
+|w/a/s/d/q/e| wasd for diagonal and horizontal movement, QE for vertical movement|
 |T|Toggle celestial body trails|
 |N|Press N to toggle gravitational lines between planets|
 |R|Press R to reset camera|
