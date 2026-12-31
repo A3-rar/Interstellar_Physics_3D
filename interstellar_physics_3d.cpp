@@ -244,6 +244,7 @@ int loop(){
         //canvas
         BeginDrawing();
         ClearBackground(BLACK);
+        
         //camera
         BeginMode3D(cam);  
         if(grid){
