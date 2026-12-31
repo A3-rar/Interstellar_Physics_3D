@@ -256,7 +256,7 @@ int loop(){
         EndMode3D();
         
         //hud
-        DrawText("-drag with LMB to pan camera\n-scroll to zoom\n-press T to toggle trails\n-press N to toggle networks\n-press R to reset camera\n-press F to follow sun\n-press P to pause\n-press UP or DOWN to change \nspeed\n-press X to reset trails\n-press M to toggle screenmode\n-press [/] to decrease/\nincrease trail frequency\nPress G to toggle grid\n", screenwidth-320, 15, 20, WHITE);
+        DrawText("-Move camera with mouse\n-Wasd for horizontal movement\n QE for vertical movement\n-Press T to toggle trails\n-Press N to toggle networks\n-Press R to reset camera\n-Press F to follow sun\n-Press P to pause\n-Press UP or DOWN to change \nspeed\n-Press X to reset trails\n-Press M to toggle screenmode\n-Press [/] to decrease/\nincrease trail frequency\n-Press G to toggle grid\n", screenwidth-320, 15, 20, WHITE);
         DrawFPS(15,15);
         DrawText(TextFormat("Frame Time: %f", delta), 15, 35, 20, WHITE);
         DrawText(TextFormat("Speed(Months/sec): %d",TIME_SCALE/(60*60*24*30)), 15, 55, 20, WHITE);
