@@ -9,7 +9,8 @@ bool networks = false;
 bool pause = false;
 bool vsync = true;
 bool antialiasing = true;
-    
+bool grid = true;
+
 int FPS = 144;
 int screenwidth = 1920;
 int screenheight = 1080;
@@ -17,7 +18,7 @@ double accumulator = 0.0;
 float trailfrequency = 25.0f; // Adjust this value to change the trail frequency, inversally affected
 constexpr double GC = 6.67430e-11; // m^3 / (kg * s^2)
 constexpr double AU_METERS = 1.495978707e11; //Astronomical unit
-constexpr double PIXELS_PER_AU = 500;  // Adjust this value to change the simulation scale
+constexpr double PIXELS_PER_AU = 1000;  // Adjust this value to change the simulation scale
 constexpr double AU_PER_PIXEL = 1.0 / PIXELS_PER_AU; 
 constexpr double METERS_PER_PIXEL = AU_METERS * AU_PER_PIXEL;
 static unsigned int TIME_SCALE = 60*60*24*30; // N simulated seconds per real second, current month/second
@@ -139,6 +140,9 @@ int actions(std::vector<Planet>& planets,Camera3D& cam){
             plt.rear = -1;
         }
     }
+    if(IsKeyPressed(KEY_G)){
+        grid = !grid;
+    }
     if(IsKeyPressed(KEY_M)){
         ToggleFullscreen();
     }
@@ -175,7 +179,7 @@ int actions(std::vector<Planet>& planets,Camera3D& cam){
 }
 
 int loop(){
-    rlSetClipPlanes(0.05,40000); // Set clip planes distances for 3D rendering
+    rlSetClipPlanes(10,1000000); // Set clip planes distances for 3D rendering
     float delta;
     Camera3D cam = { 0 };
     cam.position = { 0.0f, 1000, -1000.0f };
@@ -187,25 +191,27 @@ int loop(){
     
     std::vector<Planet> planets = {
     // Sun (center)
-    Planet(1.98847e30, 35, {0.0f, 0.0f, 0.0f}, {0.0f, 1000/METERS_PER_PIXEL, 0.0f}, YELLOW, planets),
+    Planet(1.98847e30, 35*2, {0.0f, 0.0f, 0.0f}, {0.0f, 1000/METERS_PER_PIXEL, 0.0f}, YELLOW, planets),
     // Mercury (0.387098 AU): XZ orbital plane, tangential +Z velocity
-    Planet(3.3011e23, 4, {static_cast<float>(0.387098 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(47360.0 / METERS_PER_PIXEL)}, GRAY, planets),
+    Planet(3.3011e23, 4*2, {static_cast<float>(0.387098 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(47360.0 / METERS_PER_PIXEL)}, GRAY, planets),
     // Venus (0.723332 AU)
-    Planet(4.8675e24, 7, {static_cast<float>(0.723332 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(35020.0 / METERS_PER_PIXEL)}, ORANGE, planets),
+    Planet(4.8675e24, 7*2, {static_cast<float>(0.723332 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(35020.0 / METERS_PER_PIXEL)}, ORANGE, planets),
     // Earth (1.000000 AU)
-    Planet(5.9722e24, 8, {static_cast<float>(PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(29780.0 / METERS_PER_PIXEL)}, GREEN, planets),
+    Planet(5.9722e24, 8*2, {static_cast<float>(PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(29780.0 / METERS_PER_PIXEL)}, GREEN, planets),
     // Moon (384,400 km from Earth, moving relative to Earth)
-    Planet(7.342e22, 2, {static_cast<float>(PIXELS_PER_AU + 384400000.0 / METERS_PER_PIXEL), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>((29780.0 + 1022.0) / METERS_PER_PIXEL)}, GRAY, planets),
+    Planet(7.342e22, 2*2, {static_cast<float>(PIXELS_PER_AU + 384400000.0 / METERS_PER_PIXEL), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>((29780.0 + 1022.0) / METERS_PER_PIXEL)}, GRAY, planets),
     // Mars (1.523679 AU)
-    Planet(6.4171e23, 5, {static_cast<float>(1.523679 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(24070.0 / METERS_PER_PIXEL)}, RED, planets),
+    Planet(6.4171e23, 5*2, {static_cast<float>(1.523679 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(24070.0 / METERS_PER_PIXEL)}, RED, planets),
     // Jupiter (5.2044 AU)
-    Planet(1.8982e27, 22, {static_cast<float>(5.2044 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(13070.0 / METERS_PER_PIXEL)}, BEIGE, planets),
+    Planet(1.8982e27, 22*2, {static_cast<float>(5.2044 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(13070.0 / METERS_PER_PIXEL)}, BEIGE, planets),
     // Saturn (9.5826 AU)
-    Planet(5.6834e26, 18, {static_cast<float>(9.5826 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(9680.0 / METERS_PER_PIXEL)}, GOLD, planets),
+    Planet(5.6834e26, 18*2, {static_cast<float>(9.5826 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(9680.0 / METERS_PER_PIXEL)}, GOLD, planets),
     // Uranus (19.2184 AU)
-    Planet(8.6810e25, 12, {static_cast<float>(19.2184 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(6800.0 / METERS_PER_PIXEL)}, SKYBLUE, planets),
+    Planet(8.6810e25, 12*2, {static_cast<float>(19.2184 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(6800.0 / METERS_PER_PIXEL)}, SKYBLUE, planets),
     // Neptune (30.11 AU)
-    Planet(1.0241e26, 11, {static_cast<float>(30.11 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(5430.0 / METERS_PER_PIXEL)}, BLUE, planets)
+    Planet(1.0241e26, 11*2, {static_cast<float>(30.11 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, static_cast<float>(5430.0 / METERS_PER_PIXEL)}, BLUE, planets),
+    // blackhole (50 AU)
+    Planet(3*1.98847e30, 35*2, {static_cast<float>(50 * PIXELS_PER_AU), 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, RAYWHITE, planets)
     };
 
 //game loop
@@ -239,15 +245,17 @@ int loop(){
         BeginDrawing();
         ClearBackground(BLACK);
         //camera
-        BeginMode3D(cam);            
-        DrawGrid(100,PIXELS_PER_AU);
+        BeginMode3D(cam);  
+        if(grid){
+            DrawGrid(10e2,PIXELS_PER_AU*10);
+        }
         for (Planet& pt : planets){
             pt.render();
         }  
         EndMode3D();
         
         //hud
-        DrawText("-drag with LMB to pan camera\n-scroll to zoom\n-press T to toggle trails\n-press N to toggle networks\n-press R to reset camera\n-press F to follow sun\n-press P to pause\n-press UP or DOWN to change \nspeed\n-press X to reset trails\n-press M to toggle screenmode\n-press [/] to decrease/\nincrease trail frequency\n", screenwidth-320, 15, 20, WHITE);
+        DrawText("-drag with LMB to pan camera\n-scroll to zoom\n-press T to toggle trails\n-press N to toggle networks\n-press R to reset camera\n-press F to follow sun\n-press P to pause\n-press UP or DOWN to change \nspeed\n-press X to reset trails\n-press M to toggle screenmode\n-press [/] to decrease/\nincrease trail frequency\nPress G to toggle grid\n", screenwidth-320, 15, 20, WHITE);
         DrawFPS(15,15);
         DrawText(TextFormat("Frame Time: %f", delta), 15, 35, 20, WHITE);
         DrawText(TextFormat("Speed(Months/sec): %d",TIME_SCALE/(60*60*24*30)), 15, 55, 20, WHITE);

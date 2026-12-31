@@ -14,3 +14,4 @@
 |ESC|Close application|
 |M|Press M to toggle screen mode fullscreen/windowmode|
 |[/]|Decrease or increase trail frequency|
+|G|Press G to toggle grid|
